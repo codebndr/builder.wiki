@@ -9,7 +9,7 @@ The Builder acts as a completely RESTful HTTP service, just like all other codeb
 A local installation of the builder should be able to accept requests in:
 `http://your_local_builder_path/authorizationKey/APIversion`
 
-The `authorizationKey` and `APIversion` are parameters of the builder Symfony project and should be defined in order to use the builder. Note that only version `v1` can be used, since we have not needed to implement any other API version yet.
+The `authorizationKey` and `APIversion` are parameters of the builder Symfony project and should be defined in order to use the builder. Note that only version `v1` can be used, since we didn't need to implement any other API version yet.
 
 ## Sending Data
 
@@ -64,7 +64,7 @@ The format of a builder request content is pretty much the same as that of the c
 However, there is one major difference. You only need to use the `libraries` field of the request if you need to use a library that does not exist in [codebender's libraries](https://codebender.cc/libraries).
 This happens because the builder is capable of parsing Arduino projects, detecting necessary dependencies (libraries) and injecting them to your request. 
 
-Note that if you send the builder a library that already exists in [codebender's libraries](https://codebender.cc/libraries), this will prevent the builder from using the library from codebender and use yours instead.
+Note that if you send the builder a library that already exists in [codebender's libraries](https://codebender.cc/libraries), this will prevent the builder from using the library from codebender and use the supplied one instead.
 
 After that, the builder just passes the request to the compiler and gets the response back.
 
@@ -101,4 +101,4 @@ The compiler will respond with a JSON-encoded response, which will contain some 
 * **fetchedLibraries:** A list of the libraries that were detected in the Arduino project and fetched by the builder.
 * **detectedHeaders:** All headers that were detected in the `#include` statements of the Arduino project.
 * **foundHeaders:** A list of the **detected** headers that either existed in the project, or were included in one of the libraries that builder fetched.
-* **notFoundHeaders:** Headers that were detected by the builder, but were found nowhere.
+* **notFoundHeaders:** Headers that were detected by the builder, but weren't anywhere to be found.
